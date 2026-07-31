@@ -3,14 +3,16 @@ html{
 }
 
 :root{
-    --primary:#1e3a8a;
-    --primary-dark:#12246a;
-    --accent:#38bdf8;
-    --bg:#071126;
-    --surface:#0f172a;
-    --surface-soft:#172f53;
-    --text:#e2e8f0;
-    --muted:#94a3b8;
+    --primary:#2563eb;
+    --secondary:#1e293b;
+    --background:#f8fafc;
+    --card:#ffffff;
+    --text:#1f2937;
+}
+
+body{
+    background:var(--background);
+    color:var(--text);
 }
 
 /* Reset */
@@ -24,16 +26,17 @@ html{
 body{
     font-family:Arial, Helvetica, sans-serif;
     line-height:1.6;
-    background:linear-gradient(135deg, #071126 0%, #0b1f3a 100%);
-    color:var(--text);
+    min-height:100vh;
+    background:radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 35%), var(--bg-color);
+    color:var(--text-color);
 }
 
 /* Header */
 header{
-    background:linear-gradient(135deg, #0a1229 0%, #1e3a8a 100%);
+    background:linear-gradient(135deg, var(--primary-dark), var(--primary));
     color:white;
     padding:20px;
-    box-shadow:0 4px 20px rgba(0, 0, 0, 0.25);
+    box-shadow:0 4px 20px rgba(0, 0, 0, 0.18);
 }
 
 /* Portfolio Title */
@@ -42,12 +45,26 @@ header h1{
     margin-bottom:15px;
 }
 
+.container{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(260px, 1fr));
+    gap:20px;
+}
+
 /* Navigation */
 nav ul{
-    list-style:none;
     display:flex;
     justify-content:center;
+    align-items:center;
     gap:25px;
+    list-style:none;
+    padding:0;
 }
 
 nav a{
@@ -62,15 +79,38 @@ nav a.active{
     color:var(--accent);
 }
 
+#theme-toggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+.dark-mode{
+    --background:#0f172a;
+    --card:#1e293b;
+    --text:#f8fafc;
+    --primary:#60a5fa;
+}
+
 /* Sections */
 section{
-    background:var(--surface-soft);
+    background:var(--card);
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
     margin:30px auto;
     width:80%;
-    padding:30px;
-    border-radius:18px;
-    border:1px solid rgba(148, 163, 184, 0.18);
-    box-shadow:0 18px 45px rgba(0, 0, 0, 0.18);
+    transition:0.3s;
+}
+
+section:hover{
+    transform:translateY(-5px);
 }
 
 /* Section Headings */
@@ -101,11 +141,13 @@ footer{
     left:10px;
 }
 article{
+    display:flex;
+    flex-direction:column;
     margin-top:20px;
     padding:20px;
     border:1px solid rgba(56, 189, 248, 0.3);
     border-radius:14px;
-    background:rgba(15, 23, 42, 0.7);
+    background:var(--surface);
 }
 
 article h3{
@@ -130,8 +172,8 @@ textarea{
     font-size:16px;
     border:1px solid rgba(148, 163, 184, 0.45);
     border-radius:10px;
-    background:rgba(15, 23, 42, 0.85);
-    color:var(--text);
+    background:var(--surface);
+    color:var(--text-color);
 }
 
 button{
@@ -152,7 +194,23 @@ button:hover{
 /* Hero */
 
 #hero{
-    text-align:center;
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:30px;
+    align-items:center;
+    justify-items:center;
+    text-align:left;
+}
+
+#hero h2,
+#hero p{
+    margin:0;
+}
+
+#hero .hero-text{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
 }
 
 .profile-image{
@@ -182,6 +240,7 @@ button:hover{
 .skills{
     display:flex;
     flex-wrap:wrap;
+    justify-content:center;
     gap:15px;
     margin-top:20px;
 }
@@ -193,7 +252,21 @@ button:hover{
     border-radius:20px;
 }
 
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(280px, 1fr));
+    gap:20px;
+}
+
 /* Responsive Design */
+
+@media (min-width:768px){
+
+    .container{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
 
 @media (max-width: 768px) {
 
@@ -206,6 +279,15 @@ button:hover{
     section {
         width: 95%;
         padding: 20px;
+    }
+
+    #hero{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    #hero .hero-text{
+        align-items:center;
     }
 
     .profile-image {
